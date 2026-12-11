@@ -1,0 +1,20 @@
+div.wide { width: 560px; }
+.status { color: var(--dim); min-height: 1.45em; }
+.summary { color: var(--text); font-weight: 600; }
+.section { display: grid; gap: 6px; }
+.skipBox { background: var(--panel-lo); border: 1px solid var(--edge); border-radius: 3px; padding: 5px 9px; }
+.skipBox summary { cursor: default; }
+.reason { color: var(--dim); margin-top: 4px; }
+.names { margin: 2px 0 0; padding-left: 18px; max-height: 120px; overflow: auto; }
+.names li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bulk { display: flex; align-items: center; gap: 8px; }
+.files { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 280px; overflow: auto; }
+.file { display: grid; gap: 4px; }
+.fileHead { display: flex; align-items: center; gap: 8px; }
+.fileName { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fileDir { margin-left: 8px; color: var(--dim); font-size: 0.9em; }
+.select { background: var(--field); border: 1px solid var(--field-edge); border-radius: 3px; padding: 3px 6px; color: var(--text); }
+.preview { margin: 0; max-height: 120px; overflow: auto; background: var(--field); border: 1px solid var(--field-edge); border-radius: 3px; padding: 4px 6px; color: var(--text); white-space: pre; }
+.warn { color: var(--stop); }
+.list { margin: 0; padding-left: 18px; max-height: 160px; overflow: auto; }
+.row { display: flex; align-items: center; gap: 8px; }

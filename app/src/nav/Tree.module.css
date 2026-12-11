@@ -1,0 +1,45 @@
+.scroll { height: 100%; overflow: auto; outline: none; }
+.sizer { position: relative; width: 100%; }
+.row {
+  position: absolute; left: 0; right: 0; height: 22px;
+  display: flex; align-items: center; gap: 5px; padding-right: 7px;
+  white-space: nowrap; cursor: default; color: var(--text);
+  user-select: none; -webkit-user-select: none;
+}
+.row:hover { background: var(--panel-hi); }
+.row.on, .row.on:hover { background: var(--pick); color: var(--on-pick); }
+.tw { width: 10px; flex: none; color: var(--faint); font-size: 8px; text-align: center; }
+.row.on .tw, .row.on .n, .row.on .gl { color: var(--on-pick-dim); }
+.gl { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; color: var(--dim); }
+.nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.repo .nm { font-weight: 600; color: var(--repo-name); }
+.row.on .nm { color: var(--on-pick); }
+.aa { color: var(--aa-row); }
+.n { color: var(--faint); font-variant-numeric: tabular-nums; font-size: 11px; }
+.sec { color: var(--faint); font-size: 11px; cursor: default; }
+.sec:hover { background: none; }
+.sec .nm { border-bottom: 1px solid var(--hair); line-height: 16px; }
+.note { color: var(--faint); font-size: 11px; cursor: default; }
+.note:hover { background: none; }
+.mark { width: 6px; height: 6px; border-radius: 50%; flex: none; background: var(--stop); }
+.badge { flex: none; font-size: 10.5px; color: var(--dim); border: 1px solid var(--hair); border-radius: 8px; padding: 0 6px; }
+.spin { width: 10px; height: 10px; flex: none; border-radius: 50%; border: 1.5px solid var(--faint); border-top-color: var(--pick); animation: turn 0.9s linear infinite; }
+@keyframes turn { to { transform: rotate(360deg); } }
+/* 저장소 줄 끝: 게시하지 않은 변경의 수(노랑), 받은 제안의 수, 연동되지 않음과 읽기만 됨의 기호 */
+.count, .inbox { flex: none; font-size: 10.5px; font-variant-numeric: tabular-nums; line-height: 14px; border-radius: 7px; padding: 0 5px; }
+.count { color: var(--unsaved); border: 1px solid var(--unsaved); }
+.inbox { color: var(--pick); border: 1px solid var(--pick); background: none; font-family: inherit; cursor: pointer; }
+.inbox:hover { background: var(--pick); color: var(--on-pick); }
+.row.on .count, .row.on .inbox { color: var(--on-pick); border-color: var(--on-pick-dim); }
+.flag { width: 12px; height: 12px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.1; stroke-linejoin: round; color: var(--faint); }
+.row.on .flag { color: var(--on-pick-dim); }
+
+/* 잘라낸 줄: 붙여 넣기 전까지 흐리게 */
+.row[data-cut] { opacity: 0.5; }
+
+/* 끌어 놓기: 들어갈 줄은 파란 테두리, AA 앞에 놓일 자리는 줄 위의 파란 선, 놓을 수 없으면 금지 커서 */
+.row[data-drop="into"] { box-shadow: inset 0 0 0 1px var(--pick); border-radius: 3px; }
+.row[data-drop="before"]::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; background: var(--pick); }
+.row[data-drop="refused"] { cursor: not-allowed; }
+.addr { color: var(--faint); font-size: 11px; flex: none; max-width: 45%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row.on .addr { color: var(--on-pick-dim); }

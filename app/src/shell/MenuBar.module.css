@@ -1,0 +1,12 @@
+.bar { display: flex; align-items: center; gap: 2px; height: 100%; }
+.slot { position: relative; }
+.top { padding: 3px 8px; border-radius: 3px; background: none; border: 0; color: var(--text); }
+.top:hover, .top.on { background: var(--pick); color: var(--on-pick); }
+.menu { position: absolute; z-index: 30; top: 100%; left: 0; min-width: 220px; background: var(--panel-hi); border: 1px solid var(--edge); border-radius: 5px; padding: 4px; box-shadow: var(--shadow-dialog); color: var(--text); }
+.item { padding: 3px 10px 3px 22px; border-radius: 3px; display: flex; justify-content: space-between; gap: 24px; cursor: default; outline: none; position: relative; }
+.item[aria-checked="true"]::before { content: "✓"; position: absolute; left: 7px; }
+.item:hover, .item:focus { background: var(--pick); color: var(--on-pick); }
+.item[aria-disabled="true"] { color: var(--faint); }
+.item[aria-disabled="true"]:hover, .item[aria-disabled="true"]:focus { background: var(--active); color: var(--faint); }
+.item kbd { font: inherit; color: var(--dim); }
+.item:hover kbd, .item:focus kbd { color: var(--on-pick-dim); }

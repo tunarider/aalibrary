@@ -1,0 +1,20 @@
+/* 이전 모습 탭: 머리는 저장 지점 탭과, 판 위의 줄은 저장 지점 탭의 전후 판 머리와 같은 모양이다 */
+.tab { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; min-height: 0; }
+.head { display: flex; align-items: baseline; gap: 12px; padding: 5px 12px; background: var(--panel-lo); border-bottom: 1px solid var(--edge); color: var(--dim); }
+.name { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: inherit; font-weight: 600; color: var(--text); }
+.where { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dim); }
+.body { min-width: 0; min-height: 0; overflow: auto; padding: 20px 34px 60px; }
+.list { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.version { min-width: 0; }
+.vHead { display: flex; align-items: center; gap: 8px; min-height: 22px; margin-bottom: 4px; color: var(--dim); }
+.when { flex: none; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
+.msg { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bundle { flex: none; color: var(--faint); }
+.act { flex: none; height: 20px; padding: 0 8px; border: 1px solid var(--hair); border-radius: 3px; background: var(--panel-hi); color: var(--text); font-size: 11px; white-space: nowrap; }
+.act:hover { color: var(--text); border-color: var(--dim); }
+.now { flex: none; color: var(--faint); font-size: 11px; white-space: nowrap; }
+.removed { margin: 0; color: var(--dim); }
+.note { margin: 14px 0 0; color: var(--faint); font-size: 11px; line-height: 1.5; }
+.state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; height: 100%; color: var(--dim); }
+.state p { margin: 0; }
+.retry { height: 22px; padding: 0 12px; border: 1px solid var(--hair); border-radius: 3px; background: var(--panel-hi); color: var(--text); }

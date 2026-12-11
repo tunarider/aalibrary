@@ -1,0 +1,12 @@
+[package]
+name = "aa-git"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+aa-format = { version = "0.1.0", path = "../aa-format" }
+git2 = { version = "0.21.0", default-features = false, features = ["vendored-libgit2", "vendored-openssl", "https"] }
+thiserror = "2.0.21"
+
+[dev-dependencies]
+tempfile = "3.27.0"

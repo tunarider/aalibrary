@@ -1,0 +1,2 @@
+.summary { color: var(--text); font-weight: 600; min-height: 1.45em; }
+.list { max-height: 240px; overflow: auto; background: var(--panel-lo); border: 1px solid var(--edge); border-radius: 3px; padding: 4px 0; }

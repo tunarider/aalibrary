@@ -1,0 +1,4 @@
+.strip { flex: none; background: var(--panel-lo); border-bottom: 1px solid var(--edge); color: var(--text); padding: 6px 10px; display: flex; flex-direction: column; gap: 5px; }
+.title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--repo-name); }
+.branch { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.label { color: var(--dim); }

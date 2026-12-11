@@ -1,0 +1,25 @@
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body {
+  font: 12px/1.45 var(--ui);
+  color: var(--text);
+  background: var(--window);
+  -webkit-font-smoothing: antialiased;
+}
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: default; }
+h1, h2, h3, p, ul, ol, pre { margin: 0; font-size: inherit; font-weight: inherit; }
+ul, ol { padding: 0; list-style: none; }
+:focus-visible { outline: 1px solid var(--pick); outline-offset: 1px; }
+
+/* AA 글꼴: HeadKasen이 기본, 한글은 Nanum Gothic Coding. 출처와 라이선스는 ../fonts/LICENSES.md */
+@font-face {
+  font-family: "AAFont";
+  src: url("../fonts/HeadKasen-Web.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "AAFont";
+  src: url("../fonts/NanumGothicCoding-Regular.woff") format("woff");
+  unicode-range: U+AC00-D7A3, U+3130-318F;
+}

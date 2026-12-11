@@ -1,0 +1,46 @@
+/* 색과 글꼴 값은 이 파일에만 적는다. 다른 곳에서는 변수 이름만 쓴다. */
+:root[data-theme="dark"] {
+  /* 틀: 중간 회색 계열 */
+  --bench: #1b1c1e;
+  --panel: #2c2d30;
+  --panel-hi: #37383c;
+  --edge: #18191a;
+  --hair: #45464b;
+  --text: #d9dadd;
+  --dim: #9a9ca3;
+  --faint: #6f7178;
+  /* 판: AA가 그려지는 흰 면. 테마와 상관없다 */
+  --board: #ffffff;
+  --board-ink: #000000;
+  /* 신호색 */
+  --pick: #3d9bff;
+  --pick-soft: rgba(61, 155, 255, 0.18);
+  --hold: #f2b233;
+  /* 저장 지점 이후에 바뀐 것의 표시(노랑) */
+  --unsaved: #f2b233;
+  --ok: #4cc38a;
+  --stop: #ff6b5e;
+  --on-stop: #2a0d09;
+  --stop-edge: #c4382b;
+  --window: #0d0d0e;
+  /* 탭 줄과 눌린 단추 */
+  --panel-lo: #242527;
+  --active: #4b4c52;
+  --on-pick: #ffffff;
+  --on-pick-dim: #d5e8ff;
+  --pick-edge: #1f6fc7;
+  /* 트리와 대화상자 */
+  --field: #101112;
+  --field-edge: #3a3b40;
+  --panel-foot: #28292c;
+  --repo-name: #f0f0f2;
+  --aa-row: #b9bbc1;
+  --veil: rgba(0, 0, 0, 0.45);
+  --shadow-dialog: 0 30px 80px rgba(0, 0, 0, 0.6);
+  /* 끄는 동안 따라다니는 이름표 */
+  --shadow-ghost: 0 4px 14px rgba(0, 0, 0, 0.45);
+
+  --ui: "Pretendard Variable", Pretendard, -apple-system, "Segoe UI", "Malgun Gothic", sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Cascadia Mono", monospace;
+  --aa: "AAFont", "MS PGothic", "IPAMonaPGothic", "Mona", sans-serif;
+}

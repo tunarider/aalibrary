@@ -1,0 +1,15 @@
+.body { min-height: 0; overflow: auto; padding-bottom: 8px; }
+.empty { margin: 0; padding: 10px 11px 2px; color: var(--dim); }
+.section { margin: 0; padding: 8px 11px 3px; font-size: 11px; font-weight: 600; color: var(--dim); }
+.fold { background: none; border: 0; padding: 0; font: inherit; color: inherit; cursor: pointer; }
+.fold:hover { color: var(--text); }
+.none { margin: 0; padding: 1px 11px; color: var(--faint); }
+.list { list-style: none; margin: 0; padding: 0; }
+.row { display: grid; gap: 1px; width: 100%; padding: 4px 11px; background: none; border: 0; text-align: left; font: inherit; color: var(--text); cursor: pointer; }
+.row:hover { background: var(--panel-hi); }
+.row[aria-current="true"] { background: var(--active); color: var(--on-pick); }
+.row:focus-visible, .fold:focus-visible { outline: 1px solid var(--pick); outline-offset: -1px; }
+.title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.meta { font-size: 11px; color: var(--dim); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row[aria-current="true"] .meta { color: inherit; }
+.fresh { color: var(--unsaved); }

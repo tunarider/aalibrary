@@ -1,0 +1,10 @@
+.panel { height: 100%; display: grid; grid-template-rows: auto 1fr; min-height: 0; }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 6px; height: 24px; padding: 0 6px 0 11px; background: var(--panel-lo); color: var(--dim); }
+.add { background: none; border: 1px solid transparent; border-radius: 3px; padding: 1px 8px; color: var(--dim); white-space: nowrap; }
+.add:hover { color: var(--text); background: var(--panel-hi); }
+.body { min-height: 0; }
+.start { height: 100%; display: grid; place-content: center; justify-items: start; gap: 12px; padding: 16px; }
+.start h2 { font-size: 14px; font-weight: 600; color: var(--on-pick); }
+.start p { color: var(--dim); }
+.go { background: var(--pick); border: 1px solid var(--pick-edge); border-radius: 3px; color: var(--on-pick); font-weight: 600; padding: 4px 14px; }
+.choices { display: flex; flex-wrap: wrap; gap: 6px; }

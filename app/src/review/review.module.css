@@ -1,0 +1,74 @@
+/* 검토 탭: 머리는 저장 지점 탭과 같은 줄, 왼쪽은 겹친 것과 변경 무리, 가운데는 고른 변경의 전과 후 */
+.tab { display: grid; grid-template-rows: auto auto minmax(0, 1fr); height: 100%; min-height: 0; }
+.head { display: flex; align-items: baseline; gap: 12px; padding: 5px 12px; background: var(--panel-lo); border-bottom: 1px solid var(--edge); color: var(--dim); }
+.title { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: inherit; font-weight: 600; color: var(--text); }
+.from { flex: none; color: var(--dim); }
+.total { flex: none; color: var(--faint); font-variant-numeric: tabular-nums; }
+.banner { margin: 0; padding: 5px 12px; border-bottom: 1px solid var(--edge); background: var(--panel); color: var(--stop); }
+.split { display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); min-height: 0; }
+.left { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 0; background: var(--panel); border-right: 1px solid var(--edge); }
+
+/* 겹친 것: 무리 목록 위에 따로, 많으면 그 안에서 굴린다 */
+.overlaps { max-height: 40vh; overflow: auto; padding: 6px 8px 8px; border-bottom: 1px solid var(--edge); background: var(--panel-lo); }
+.overlapsHead { margin: 0 0 2px; font-size: inherit; font-weight: 600; color: var(--text); }
+.hint { margin: 0 0 6px; color: var(--dim); font-size: 11.5px; }
+.overlap { display: grid; gap: 3px; padding: 4px 0; border-top: 1px solid var(--edge); }
+.overlapName { color: var(--text); overflow-wrap: anywhere; }
+.options { display: flex; flex-wrap: wrap; gap: 4px; }
+.option { height: 20px; padding: 0 8px; border: 1px solid var(--hair); border-radius: 10px; background: var(--panel-hi); color: var(--dim); font-size: 11px; white-space: nowrap; }
+.option:hover { color: var(--text); border-color: var(--dim); }
+.option[aria-pressed="true"] { border-color: var(--pick); background: var(--pick); color: var(--on-pick); }
+.option:disabled { opacity: 0.6; }
+.option:focus-visible { outline: 1px solid var(--pick); outline-offset: 1px; }
+.more { margin-top: 4px; }
+
+/* 변경 무리: 한 줄 높이가 같은 가상 목록 */
+.list { position: relative; min-height: 0; overflow: auto; outline: none; }
+.rows { position: relative; width: 100%; }
+.row { position: absolute; left: 0; right: 0; display: flex; align-items: center; gap: 6px; height: 22px; box-sizing: border-box; padding: 0 8px; white-space: nowrap; }
+.folder { color: var(--faint); font-size: 11.5px; overflow: hidden; text-overflow: ellipsis; }
+.rowBtn { display: flex; align-items: center; gap: 6px; width: 100%; height: 100%; min-width: 0; padding: 0; border: 0; background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.rowBtn:focus-visible { outline: 1px solid var(--pick); outline-offset: -1px; }
+.row:hover { background: var(--active); }
+.row[data-on="true"] { background: var(--pick); }
+.row[data-on="true"] .rowBtn { color: var(--on-pick); }
+.tw { flex: none; width: 10px; color: var(--faint); font-size: 9px; }
+.name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.count { flex: none; margin-left: auto; color: var(--faint); font-variant-numeric: tabular-nums; font-size: 11px; }
+.loading { color: var(--faint); }
+
+/* 전과 후 */
+.detail { min-width: 0; min-height: 0; overflow: auto; padding: 20px 34px 60px; }
+/* 둘이 나란히 들어가면 나란히, 아니면 제안의 것(후)이 아래로 내려간다. 판은 제 너비를 지키고, 판 하나가
+   칸보다 넓을 때만 .detail이 옆으로 굴린다 */
+.sides { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px; }
+.side { flex: none; }
+.sideHead { display: flex; align-items: center; gap: 8px; min-height: 22px; margin-bottom: 4px; color: var(--dim); }
+.which { font-weight: 600; color: var(--text); }
+.bundle { color: var(--dim); }
+.none { margin: 0; padding: 10px 14px; border: 1px dashed var(--hair); border-radius: 3px; color: var(--faint); }
+.text { margin: 0; color: var(--dim); }
+
+.state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; height: 100%; color: var(--dim); }
+.state p { margin: 0; }
+.act { height: 22px; padding: 0 12px; border: 1px solid var(--hair); border-radius: 3px; background: var(--panel-hi); color: var(--text); }
+.act:hover { border-color: var(--dim); }
+.act:disabled { color: var(--faint); }
+.act:focus-visible { outline: 1px solid var(--pick); outline-offset: 1px; }
+
+/* 오른쪽(속성 패널 자리) */
+.panel { flex: 1 1 auto; min-height: 0; overflow: auto; background: var(--panel); color: var(--text); }
+.sideBody { display: grid; gap: 6px; padding: 8px 10px 10px; }
+.label { color: var(--dim); }
+.message { margin: 0; padding: 4px 7px; border: 1px solid var(--edge); border-radius: 3px; background: var(--panel-lo); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 9em; overflow: auto; }
+.quiet { color: var(--faint); }
+.reply { min-height: 4.5em; resize: vertical; padding: 4px 7px; border: 1px solid var(--edge); border-radius: 3px; background: var(--field); color: var(--text); font: inherit; line-height: 1.45; }
+.reply:focus { outline: 1px solid var(--pick); outline-offset: -1px; }
+.buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; margin-top: 2px; }
+.buttons .act { white-space: nowrap; flex: 0 0 auto; }
+.accept { border-color: var(--pick); }
+.keepBoth { margin: 0; text-align: right; color: var(--dim); font-size: 11.5px; }
+.alert { margin: 0; color: var(--stop); }
+.notice { margin: 0; color: var(--text); }
+.link { justify-self: start; color: var(--pick); text-decoration: underline; background: none; border: 0; padding: 0; font: inherit; cursor: pointer; }
+.headSide { padding: 6px 10px; background: var(--panel-lo); border-bottom: 1px solid var(--edge); color: var(--text); font-weight: 600; }

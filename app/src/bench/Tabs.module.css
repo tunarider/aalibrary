@@ -1,0 +1,11 @@
+.strip { display: flex; background: var(--panel-lo); border-bottom: 1px solid var(--edge); height: 25px; overflow-x: auto; overflow-y: hidden; }
+.tab { display: flex; align-items: center; gap: 8px; padding: 0 6px 0 12px; flex: none; max-width: 220px; color: var(--faint); border-right: 1px solid var(--edge); cursor: default; outline-offset: -2px; }
+.tab:hover { color: var(--dim); }
+.on, .on:hover { background: var(--bench); color: var(--text); }
+.kind { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
+.name { flex: 0 1 auto; min-width: 2ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hint { flex: 0 100 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--faint); }
+.preview { font-style: italic; }
+.x { width: 16px; height: 16px; padding: 0; border: 0; border-radius: 3px; background: none; color: var(--faint); font-size: 10px; line-height: 16px; }
+.x:hover { background: var(--panel-hi); color: var(--text); }
+.dot { width: 6px; height: 6px; border-radius: 50%; flex: none; background: var(--unsaved); }

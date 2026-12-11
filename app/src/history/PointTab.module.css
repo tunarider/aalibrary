@@ -1,0 +1,28 @@
+/* 저장 지점 탭: 머리는 묶음 탭의 경로 줄, 변경 목록은 저장 지점 이후 변경과 같은 모양이다 */
+.tab { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100%; min-height: 0; }
+.head { display: flex; align-items: baseline; gap: 12px; padding: 5px 12px; background: var(--panel-lo); border-bottom: 1px solid var(--edge); color: var(--dim); }
+.revertPoint { flex: none; margin-left: auto; height: 20px; padding: 0 8px; border: 1px solid var(--hair); border-radius: 3px; background: var(--panel-hi); color: var(--text); font-size: 12px; white-space: nowrap; }
+.revertPoint:disabled { color: var(--faint); }
+.revertPoint:not(:disabled):hover { border-color: var(--dim); }
+.hint { flex: none; color: var(--faint); font-size: 12px; }
+.msg { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: inherit; font-weight: 600; color: var(--text); }
+.when { flex: none; color: var(--faint); font-variant-numeric: tabular-nums; }
+.sum { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--dim); }
+.split { display: grid; grid-template-columns: minmax(200px, 280px) minmax(0, 1fr); min-height: 0; }
+.list { min-height: 0; overflow: auto; padding: 4px 0; background: var(--panel); border-right: 1px solid var(--edge); outline: none; }
+.empty { padding: 10px; color: var(--faint); }
+.detail { min-width: 0; min-height: 0; overflow: auto; padding: 20px 34px 60px; }
+.sides { display: flex; align-items: flex-start; gap: 24px; width: max-content; }
+.side { min-width: 0; }
+.sideHead { display: flex; align-items: center; gap: 8px; min-height: 22px; margin-bottom: 4px; color: var(--dim); }
+.which { font-weight: 600; color: var(--text); }
+.bundle { color: var(--dim); }
+.text { margin: 0; color: var(--dim); }
+.err { color: var(--stop); }
+.act { flex: none; height: 20px; padding: 0 8px; border: 1px solid var(--hair); border-radius: 3px; background: var(--panel-hi); color: var(--text); font-size: 11px; white-space: nowrap; }
+.act:hover { color: var(--text); border-color: var(--dim); }
+.act:disabled { color: var(--faint); }
+.exists { flex: none; color: var(--faint); font-size: 11px; white-space: nowrap; }
+.state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; height: 100%; color: var(--dim); }
+.state p { margin: 0; }
+.retry { height: 22px; padding: 0 12px; border: 1px solid var(--hair); border-radius: 3px; background: var(--panel-hi); color: var(--text); }

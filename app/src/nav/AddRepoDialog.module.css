@@ -1,0 +1,16 @@
+.veil { position: fixed; inset: 0; background: var(--veil); display: grid; place-items: center; z-index: 20; }
+.dialog { width: 420px; max-width: calc(100vw - 32px); background: var(--panel); border: 1px solid var(--edge); border-radius: 6px; box-shadow: var(--shadow-dialog); overflow: hidden; color: var(--text); }
+.head { background: var(--panel-lo); padding: 6px 12px; text-align: center; color: var(--dim); border-bottom: 1px solid var(--edge); font-weight: 400; }
+.body { padding: 14px 16px; display: grid; gap: 6px; }
+.label { color: var(--dim); }
+.input { background: var(--field); border: 1px solid var(--field-edge); border-radius: 3px; padding: 5px 9px; font-size: 13px; width: 100%; }
+.input[aria-invalid="true"] { border-color: var(--stop); }
+.error { color: var(--stop); min-height: 1.45em; }
+.foot { display: flex; justify-content: flex-end; gap: 6px; padding: 10px 16px; border-top: 1px solid var(--edge); background: var(--panel-foot); }
+.btn { background: var(--panel-hi); border: 1px solid var(--edge); border-radius: 3px; padding: 3px 11px; min-width: 76px; text-align: center; white-space: nowrap; }
+/* 꺼진 단추는 주 단추(.go)나 위험 단추(.danger)여도 색을 버리고 흐린 글자로 보인다(.btn:disabled가 더 구체적이다) */
+.btn:disabled { background: var(--panel-hi); border-color: var(--edge); color: var(--faint); font-weight: normal; cursor: default; }
+.go { background: var(--pick); border-color: var(--pick-edge); color: var(--on-pick); font-weight: 600; }
+.danger { background: var(--stop); border-color: var(--stop-edge); color: var(--on-stop); font-weight: 600; }
+.detail { color: var(--dim); font-size: 12px; }
+.detail p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }

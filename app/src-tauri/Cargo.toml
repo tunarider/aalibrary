@@ -1,0 +1,38 @@
+[package]
+name = "aa-library-app"
+version = "0.1.0"
+description = "AA 서고: GitHub 저장소에 AA를 보관하는 데스크톱 앱"
+authors = ["tunarider"]
+edition = "2024"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "aa_library_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-clipboard-manager = "2"
+serde_json = "1"
+aa-git = { version = "0.1.0", path = "../../crates/aa-git" }
+aa-app = { version = "0.1.0", path = "../../crates/aa-app" }
+aa-mlt = { version = "0.1.0", path = "../../crates/aa-mlt" }
+tauri-plugin-single-instance = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+aa-github = { version = "0.1.0", path = "../../crates/aa-github" }
+keyring = "4.2.0"
+serde = { version = "1", features = ["derive"] }
+tokio = { version = "1.54.1", features = ["sync", "time", "macros"] }
+
+[dev-dependencies]
+tempfile = "3.27.0"
+wiremock = "0.6.5"
+tokio = { version = "1.54.1", features = ["macros", "rt-multi-thread", "time", "sync"] }

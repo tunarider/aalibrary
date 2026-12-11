@@ -1,0 +1,19 @@
+[package]
+name = "aa-app"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+aa-format = { version = "0.1.0", path = "../aa-format" }
+aa-git = { version = "0.1.0", path = "../aa-git" }
+aa-index = { version = "0.1.0", path = "../aa-index" }
+aa-merge = { version = "0.1.0", path = "../aa-merge" }
+aa-mlt = { version = "0.1.0", path = "../aa-mlt" }
+git2 = { version = "0.21.0", default-features = false }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+unicode-normalization = "0.1.26"
+
+[dev-dependencies]
+rusqlite = "0.43.0"
+tempfile = "3.27.0"

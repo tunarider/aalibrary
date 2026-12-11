@@ -1,0 +1,9 @@
+div.wide { width: 520px; }
+.section { display: grid; gap: 4px; }
+.heading { color: var(--dim); }
+.summary { color: var(--text); font-weight: 600; min-height: 1.45em; margin: 0; }
+.status { color: var(--dim); min-height: 1.45em; margin: 0; }
+.conflicts { max-height: 200px; overflow: auto; background: var(--panel-lo); border: 1px solid var(--edge); border-radius: 3px; padding: 4px 0; }
+.address { color: var(--text); font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+.hint { color: var(--dim); margin: 0; }
+.relogin { justify-self: start; }

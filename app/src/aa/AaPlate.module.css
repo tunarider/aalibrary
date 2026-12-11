@@ -1,0 +1,72 @@
+/* AA 판: 작업대 위에 놓인 흰 면. 이름표가 위에 붙는다. 치수는 metrics.ts의 값을 변수로 받는다 */
+.plate {
+  position: relative;
+  width: max-content;
+  min-width: 0;
+  margin-bottom: var(--plate-gap);
+}
+.label {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  height: var(--plate-label);
+  color: var(--dim);
+  font-size: 11.5px;
+  white-space: nowrap;
+  /* 끄는 손잡이라 글자를 고르지 않는다. 본문은 고를 수 있다 */
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+}
+.still {
+  cursor: default;
+}
+.no {
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+.title {
+  color: var(--text);
+}
+.size {
+  margin-left: auto;
+  padding-left: 26px;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+}
+.tag {
+  color: var(--pick);
+}
+.copy {
+  opacity: 0;
+  height: 17px;
+  padding: 0 7px;
+  border: 1px solid var(--hair);
+  border-radius: 2px;
+  background: var(--panel-hi);
+  color: var(--text);
+  font-size: 11px;
+}
+.plate:hover .copy,
+.plate:focus-within .copy,
+.copy:focus-visible {
+  opacity: 1;
+}
+.body {
+  background: var(--board);
+  color: var(--board-ink);
+  padding: var(--plate-pad);
+}
+.pick .body {
+  outline: 1.5px solid var(--pick);
+  outline-offset: 0;
+}
+.pick .title {
+  color: var(--pick);
+}
+.changed .body {
+  box-shadow: -4px 0 0 var(--unsaved);
+}
+
+/* 잘라낸 판: 붙여 넣기 전까지 흐리게 */
+.plate[data-cut] { opacity: 0.5; }

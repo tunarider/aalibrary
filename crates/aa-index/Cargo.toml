@@ -1,0 +1,13 @@
+[package]
+name = "aa-index"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+aa-format = { version = "0.1.0", path = "../aa-format" }
+aa-git = { version = "0.1.0", path = "../aa-git" }
+rusqlite = { version = "0.43.0", features = ["bundled"] }
+thiserror = "2.0.21"
+
+[dev-dependencies]
+tempfile = "3.27.0"

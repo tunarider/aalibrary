@@ -1,0 +1,1 @@
+.input { flex: 1; min-width: 0; height: 18px; background: var(--field); color: var(--text); border: 1px solid var(--pick); border-radius: 3px; padding: 0 4px; font: inherit; outline: none; user-select: text; -webkit-user-select: text; }

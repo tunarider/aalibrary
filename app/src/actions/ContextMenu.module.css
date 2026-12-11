@@ -1,0 +1,7 @@
+.menu { position: fixed; z-index: 30; min-width: 200px; background: var(--panel-hi); border: 1px solid var(--edge); border-radius: 5px; padding: 4px; box-shadow: var(--shadow-dialog); color: var(--text); }
+.item { padding: 3px 10px; border-radius: 3px; display: flex; justify-content: space-between; gap: 24px; cursor: default; outline: none; }
+.item:hover, .item:focus { background: var(--pick); color: var(--on-pick); }
+.item[aria-disabled="true"] { color: var(--faint); }
+.item[aria-disabled="true"]:hover, .item[aria-disabled="true"]:focus { background: var(--active); color: var(--faint); }
+.item kbd { font: inherit; color: var(--dim); }
+.item:hover kbd, .item:focus kbd { color: var(--on-pick-dim); }

@@ -1,0 +1,25 @@
+.tab { display: grid; grid-template-rows: auto 1fr; height: 100%; min-height: 0; }
+.withBand { grid-template-rows: auto auto 1fr; }
+.path { display: flex; align-items: baseline; gap: 12px; padding: 5px 12px; background: var(--panel-lo); border-bottom: 1px solid var(--edge); color: var(--dim); }
+.crumbs { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sep { font-style: normal; color: var(--faint); }
+.here { color: var(--text); }
+.count { color: var(--faint); font-variant-numeric: tabular-nums; }
+.band { display: flex; align-items: center; gap: 10px; padding: 5px 12px; background: var(--panel); border-bottom: 1px solid var(--edge); border-left: 3px solid var(--stop); color: var(--text); }
+.scroll { overflow: auto; min-height: 0; position: relative; outline: none; }
+.sizer { position: relative; width: 100%; }
+.row { position: absolute; width: max-content; }
+.section { display: flex; align-items: flex-end; height: 100%; padding-bottom: 6px; color: var(--faint); font-size: 11px; border-bottom: 1px dashed var(--hair); min-width: 320px; }
+.state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; height: 100%; color: var(--dim); }
+.state p { margin: 0; }
+.retry { height: 22px; padding: 0 12px; border: 1px solid var(--hair); border-radius: 3px; background: var(--panel-hi); color: var(--text); }
+.add { margin: 0 0 24px 34px; height: 22px; padding: 0 12px; border: 1px solid var(--hair); border-radius: 3px; background: var(--panel-hi); color: var(--text); }
+
+/* 끌어 놓기: 놓일 자리에 파란 선. 판 사이 틈의 가운데에 긋는다 */
+.row[data-drop="before"]::before,
+.row[data-drop="after"]::after { content: ""; position: absolute; left: 0; right: 0; height: 2px; background: var(--pick); pointer-events: none; }
+.row[data-drop="before"]::before { top: calc(-1 * var(--drop-gap) - 1px); }
+.row[data-drop="after"]::after { bottom: calc(var(--drop-gap) - 1px); }
+.row[data-drop="refused"], .scroll[data-drop="refused"] { cursor: not-allowed; }
+.section[data-drag-handle] { cursor: grab; }
+.end { position: absolute; left: 0; right: 0; }

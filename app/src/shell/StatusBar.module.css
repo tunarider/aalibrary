@@ -1,0 +1,7 @@
+.status { background: var(--panel); display: flex; align-items: center; gap: 14px; padding: 0 10px; color: var(--dim); font-size: 11px; white-space: nowrap; }
+.right { margin-left: auto; }
+.right:empty { display: none; }
+.right:empty + * { margin-left: auto; }
+.sent { background: none; border: 0; padding: 0; font: inherit; color: var(--dim); cursor: pointer; }
+.sent:hover { color: var(--text); }
+.fresh { color: var(--unsaved); }

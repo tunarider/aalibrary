@@ -1,0 +1,14 @@
+.ghost {
+  position: fixed; left: 0; top: 0; z-index: 40; pointer-events: none;
+  display: flex; align-items: center; gap: 8px; max-width: 260px;
+  padding: 2px 8px; border-radius: 4px;
+  background: var(--panel-hi); border: 1px solid var(--pick-edge); color: var(--text);
+  box-shadow: var(--shadow-ghost); white-space: nowrap;
+}
+/* 놓을 수 없는 곳 위에서는 흐리다 */
+.ghost[data-refused] { opacity: 0.55; border-color: var(--edge); }
+.name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.what { flex: none; color: var(--pick); font-size: 11px; }
+
+/* 끄는 동안 글자가 골라지지 않게 */
+:global(:root[data-dragging]), :global(:root[data-dragging] *) { user-select: none; -webkit-user-select: none; }

@@ -1,0 +1,14 @@
+/* 본문 입력란: 판의 본문(AaPlate.module.css의 .body)과 같은 면, 같은 안쪽 여백 */
+.editor {
+  display: block;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  resize: none;
+  overflow: hidden;
+  background: var(--board);
+  color: var(--board-ink);
+  padding: var(--plate-pad);
+  outline: 1.5px solid var(--pick);
+  outline-offset: 0;
+}

@@ -1,0 +1,11 @@
+.tree { height: 260px; overflow: auto; background: var(--field); border: 1px solid var(--field-edge); border-radius: 3px; outline: none; padding: 2px 0; }
+.tree:focus-visible { border-color: var(--pick); }
+.row { display: flex; align-items: center; gap: 5px; height: 22px; padding-right: 7px; white-space: nowrap; cursor: default; color: var(--text); user-select: none; -webkit-user-select: none; }
+.row:hover { background: var(--panel-hi); }
+.row[aria-selected="true"], .row[aria-selected="true"]:hover { background: var(--pick); color: var(--on-pick); }
+.tw { width: 10px; flex: none; color: var(--faint); font-size: 8px; text-align: center; }
+.row[aria-selected="true"] .tw { color: var(--on-pick-dim); }
+.repo .nm { font-weight: 600; color: var(--repo-name); }
+.row[aria-selected="true"] .nm { color: var(--on-pick); }
+.nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.hint { color: var(--dim); min-height: 1.45em; }
