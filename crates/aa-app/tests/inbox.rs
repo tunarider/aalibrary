@@ -727,6 +727,8 @@ fn accept_merges_over_unrelated_new_commits() {
     assert_eq!(shown, ["가", "다른것", "새것"]);
 }
 
+// 디렉터리 권한으로 올리기 거절을 흉내 내므로 유닉스에서만 돌린다.
+#[cfg(unix)]
 #[test]
 fn declined_push_reports_reason_and_changes_nothing() {
     let hosts = Hosts::new();

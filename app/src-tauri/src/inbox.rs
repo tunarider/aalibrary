@@ -746,6 +746,8 @@ mod tests {
         assert_eq!(env.remote_tip("tuna", "aa", "main"), before);
     }
 
+    // 디렉터리 권한으로 올리기 거절을 흉내 내므로 유닉스에서만 돌린다.
+    #[cfg(unix)]
     #[tokio::test]
     async fn declined_push_rechecks_permission() {
         let env = Env::new().await;

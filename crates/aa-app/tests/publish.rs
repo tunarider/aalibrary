@@ -395,19 +395,23 @@ fn failed_push_leaves_everything_as_it_was() {
     std::fs::rename(&aside, remote.path()).unwrap();
 
     // 받기는 되지만 원격의 ref를 바꿀 수 없어 올리기만 실패한다.
-    let heads = remote.path().join("refs/heads");
-    let mode = |m: u32| {
-        use std::os::unix::fs::PermissionsExt;
-        std::fs::set_permissions(&heads, std::fs::Permissions::from_mode(m)).unwrap();
-    };
-    mode(0o555);
-    let failed = a.publish("A");
-    mode(0o755);
-    assert!(
-        matches!(failed, Err(AppError::PushDeclined { .. })),
-        "{failed:?}"
-    );
-    unchanged(&a);
+    // 디렉터리 권한으로 흉내 내므로 유닉스에서만 본다.
+    #[cfg(unix)]
+    {
+        let heads = remote.path().join("refs/heads");
+        let mode = |m: u32| {
+            use std::os::unix::fs::PermissionsExt;
+            std::fs::set_permissions(&heads, std::fs::Permissions::from_mode(m)).unwrap();
+        };
+        mode(0o555);
+        let failed = a.publish("A");
+        mode(0o755);
+        assert!(
+            matches!(failed, Err(AppError::PushDeclined { .. })),
+            "{failed:?}"
+        );
+        unchanged(&a);
+    }
     assert_eq!(remote.bodies(), ["원래 본문"]);
 
     let out = a.publish("A").unwrap();
@@ -1247,6 +1251,8 @@ fn rewritten_branch_on_the_remote_is_refused() {
     assert_eq!(hosts.tip("tuna", "aa", "주제"), Some(other));
 }
 
+// 디렉터리 권한으로 올리기 거절을 흉내 내므로 유닉스에서만 돌린다.
+#[cfg(unix)]
 #[test]
 fn push_refused_after_the_commit_is_made_changes_nothing_locally() {
     let hosts = Hosts::new();
