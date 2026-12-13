@@ -418,11 +418,9 @@ mod tests {
     /// `owner/name`을 `<root>/<owner>/<name>.git`으로 푼다.
     fn resolver(root: PathBuf) -> aa_app::RemoteResolver {
         Box::new(move |a| {
-            format!(
-                "file://{}",
+            aa_git::file_url(
                 root.join(a.owner.to_lowercase())
-                    .join(format!("{}.git", a.name.to_lowercase()))
-                    .display()
+                    .join(format!("{}.git", a.name.to_lowercase())),
             )
         })
     }

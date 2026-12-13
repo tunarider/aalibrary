@@ -70,7 +70,7 @@ impl Remotes {
     }
 
     fn url(&self, owner: &str, name: &str) -> String {
-        format!("file://{}", self.path(owner, name).display())
+        aa_git::file_url(self.path(owner, name))
     }
 
     /// 기본 브랜치가 `main`인 빈 원격.
@@ -161,11 +161,9 @@ impl Remotes {
             data_dir,
             me,
             Box::new(move |a| {
-                format!(
-                    "file://{}",
+                aa_git::file_url(
                     root.join(a.owner.to_lowercase())
-                        .join(format!("{}.git", a.name.to_lowercase()))
-                        .display()
+                        .join(format!("{}.git", a.name.to_lowercase())),
                 )
             }),
         )
@@ -683,12 +681,7 @@ fn unreachable_fork_leaves_its_refs_and_refresh_succeeds() {
             if a.owner == "tuna" {
                 "http://127.0.0.1:1/tuna/aa.git".to_string()
             } else {
-                format!(
-                    "file://{}",
-                    root.join(&a.owner)
-                        .join(format!("{}.git", a.name))
-                        .display()
-                )
+                aa_git::file_url(root.join(&a.owner).join(format!("{}.git", a.name)))
             }
         }),
     )

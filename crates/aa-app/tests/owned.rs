@@ -108,11 +108,9 @@ impl Remotes {
             data_dir,
             me,
             Box::new(move |a| {
-                format!(
-                    "file://{}",
+                aa_git::file_url(
                     root.join(a.owner.to_lowercase())
-                        .join(format!("{}.git", a.name.to_lowercase()))
-                        .display()
+                        .join(format!("{}.git", a.name.to_lowercase())),
                 )
             }),
         )

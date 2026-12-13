@@ -524,14 +524,7 @@ fn export_from_subscription_works() {
     let lib = Library::open_with(
         data.path(),
         None,
-        Box::new(move |a| {
-            format!(
-                "file://{}",
-                root.join(&a.owner)
-                    .join(format!("{}.git", a.name))
-                    .display()
-            )
-        }),
+        Box::new(move |a| aa_git::file_url(root.join(&a.owner).join(format!("{}.git", a.name)))),
     )
     .unwrap();
     let key = lib.subscribe("tester/r").unwrap().key;
@@ -769,14 +762,7 @@ fn export_repo_includes_orphans() {
     let lib = Library::open_with(
         data.path(),
         None,
-        Box::new(move |a| {
-            format!(
-                "file://{}",
-                root.join(&a.owner)
-                    .join(format!("{}.git", a.name))
-                    .display()
-            )
-        }),
+        Box::new(move |a| aa_git::file_url(root.join(&a.owner).join(format!("{}.git", a.name)))),
     )
     .unwrap();
     let key = lib.subscribe("tester/r").unwrap().key;

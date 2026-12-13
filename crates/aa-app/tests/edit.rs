@@ -972,14 +972,7 @@ fn edit_on_subscription_is_read_only() {
     let lib = Library::open_with(
         data.path(),
         None,
-        Box::new(move |a| {
-            format!(
-                "file://{}",
-                root.join(&a.owner)
-                    .join(format!("{}.git", a.name))
-                    .display()
-            )
-        }),
+        Box::new(move |a| aa_git::file_url(root.join(&a.owner).join(format!("{}.git", a.name)))),
     )
     .unwrap();
     let entry = lib.subscribe("owner/name").unwrap();

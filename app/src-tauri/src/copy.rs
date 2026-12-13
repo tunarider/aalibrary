@@ -237,7 +237,7 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         let store = Store::init_bare(dir.path()).unwrap();
         store.set_head("refs/heads/main").unwrap();
-        let url = format!("file://{}", dir.path().display());
+        let url = aa_git::file_url(dir.path());
         assert_eq!(
             wait_for_copy(url.clone(), TOKEN.into(), QUICK).await,
             Err(AppError::CopyNotReady)

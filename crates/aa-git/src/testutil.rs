@@ -77,5 +77,5 @@ pub(crate) fn local_store() -> (tempfile::TempDir, Store) {
 
 /// 저장소 폴더의 `file://` 주소.
 pub(crate) fn url(dir: &tempfile::TempDir) -> String {
-    format!("file://{}", dir.path().display())
+    crate::file_url(dir.path())
 }

@@ -737,7 +737,7 @@ mod tests {
         store
             .commit_snapshot(MAIN, &[], &snap, &crate::local::local_signature(), "처음")
             .unwrap();
-        let url = format!("file://{}", remote.display());
+        let url = aa_git::file_url(&remote);
         let me = crate::account::Me {
             login: "me".into(),
             id: 7,

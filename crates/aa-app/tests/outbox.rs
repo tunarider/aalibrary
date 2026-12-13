@@ -67,7 +67,7 @@ impl Hosts {
             )
             .unwrap();
         let fork = hosts.init("tuna", "aa");
-        let url = format!("file://{}", hosts.path("other", "aa").display());
+        let url = aa_git::file_url(hosts.path("other", "aa"));
         fork.fetch(&url, &["+refs/heads/*:refs/heads/*"], None, None)
             .unwrap();
         hosts
@@ -116,11 +116,9 @@ impl Hosts {
                 id: 7,
             }),
             Box::new(move |a| {
-                format!(
-                    "file://{}",
+                aa_git::file_url(
                     root.join(a.owner.to_lowercase())
-                        .join(format!("{}.git", a.name.to_lowercase()))
-                        .display()
+                        .join(format!("{}.git", a.name.to_lowercase())),
                 )
             }),
         )

@@ -113,11 +113,9 @@ impl Remote {
                 id: 7,
             }),
             Box::new(move |a| {
-                format!(
-                    "file://{}",
+                aa_git::file_url(
                     root.join(a.owner.to_lowercase())
-                        .join(format!("{}.git", a.name.to_lowercase()))
-                        .display()
+                        .join(format!("{}.git", a.name.to_lowercase())),
                 )
             }),
         )
@@ -743,7 +741,7 @@ impl Hosts {
         std::fs::create_dir_all(&path).unwrap();
         let store = Store::init_bare(&path).unwrap();
         store.set_head(MAIN_REF).unwrap();
-        let url = format!("file://{}", self.path(from, name).display());
+        let url = aa_git::file_url(self.path(from, name));
         store
             .fetch(&url, &["+refs/heads/*:refs/heads/*"], None, None)
             .unwrap();
@@ -784,11 +782,9 @@ impl Hosts {
                 id: 7,
             }),
             Box::new(move |a| {
-                format!(
-                    "file://{}",
+                aa_git::file_url(
                     root.join(a.owner.to_lowercase())
-                        .join(format!("{}.git", a.name.to_lowercase()))
-                        .display()
+                        .join(format!("{}.git", a.name.to_lowercase())),
                 )
             }),
         )

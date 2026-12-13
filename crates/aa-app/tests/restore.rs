@@ -613,14 +613,7 @@ fn subscription() -> (TempDir, TempDir, Library, String, String) {
     let lib = Library::open_with(
         data.path(),
         None,
-        Box::new(move |a| {
-            format!(
-                "file://{}",
-                root.join(&a.owner)
-                    .join(format!("{}.git", a.name))
-                    .display()
-            )
-        }),
+        Box::new(move |a| aa_git::file_url(root.join(&a.owner).join(format!("{}.git", a.name)))),
     )
     .unwrap();
     let key = lib.subscribe("owner/name").unwrap().key;
@@ -1798,14 +1791,7 @@ fn owned() -> (TempDir, TempDir, Library, Store) {
             login: "me".into(),
             id: 7,
         }),
-        Box::new(move |a| {
-            format!(
-                "file://{}",
-                root.join(&a.owner)
-                    .join(format!("{}.git", a.name))
-                    .display()
-            )
-        }),
+        Box::new(move |a| aa_git::file_url(root.join(&a.owner).join(format!("{}.git", a.name)))),
     )
     .unwrap();
     lib.subscribe("me/lib").unwrap();

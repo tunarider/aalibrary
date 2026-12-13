@@ -1205,7 +1205,7 @@ mod tests {
         let lib = Library::open_with(
             dir.path(),
             None,
-            Box::new(move |_| format!("file://{}", remote.display())),
+            Box::new(move |_| aa_git::file_url(&remote)),
         )
         .unwrap();
         let key = do_subscribe(&lib, "tester/sample").unwrap().key;
@@ -1267,7 +1267,7 @@ mod tests {
         let lib = Library::open_with(
             dir.path(),
             None,
-            Box::new(move |_| format!("file://{}", remote.display())),
+            Box::new(move |_| aa_git::file_url(&remote)),
         )
         .unwrap();
         let key = do_subscribe(&lib, "tester/sample").unwrap().key;
@@ -1299,7 +1299,7 @@ mod tests {
         let lib = Library::open_with(
             dir.path(),
             None,
-            Box::new(move |_| format!("file://{}", remote.display())),
+            Box::new(move |_| aa_git::file_url(&remote)),
         )
         .unwrap();
         let key = do_subscribe(&lib, "tester/sample").unwrap().key;
@@ -1776,7 +1776,7 @@ mod tests {
         accounts.sign_in_for_test("me", 7, "gho_test");
         let factory: session::RemoteFactory = Arc::new(move || {
             let remote = remote.clone();
-            Box::new(move |_| format!("file://{}", remote.display()))
+            Box::new(move |_| aa_git::file_url(&remote))
         });
         let state = AppState::new(Session::open(
             Ok(dir.path().to_path_buf()),

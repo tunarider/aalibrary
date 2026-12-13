@@ -92,11 +92,9 @@ impl Remotes {
             data_dir,
             None,
             Box::new(move |a| {
-                format!(
-                    "file://{}",
+                aa_git::file_url(
                     root.join(a.owner.to_lowercase())
-                        .join(format!("{}.git", a.name.to_lowercase()))
-                        .display()
+                        .join(format!("{}.git", a.name.to_lowercase())),
                 )
             }),
         )
@@ -663,7 +661,7 @@ fn reopen_after_fetching_newer_format_flags_update() {
     commit_newer(&remote, Some(c1));
     // 받아 오기는 끝났지만 색인을 맞추기 전에 앱이 꺼진 상태를 만든다.
     let local = Store::open(&f.data.path().join("repos/owner/name.git")).unwrap();
-    let url = format!("file://{}", f.remotes.path("owner", "name").display());
+    let url = aa_git::file_url(f.remotes.path("owner", "name"));
     local.fetch_heads(&url, "origin", None).unwrap();
     drop(local);
 

@@ -178,7 +178,7 @@ mod tests {
             .unwrap()
             .set_head(&format!("refs/heads/{branch}"))
             .unwrap();
-        let url = format!("file://{}", remote.display());
+        let url = aa_git::file_url(&remote);
         let lib = Library::open_with(&dir.path().join("data"), me, Box::new(move |_| url.clone()))
             .unwrap();
         (dir, lib, remote)
@@ -349,7 +349,7 @@ mod tests {
     fn start_in_existing_stops_when_the_remote_moved_meanwhile() {
         let (dir, _lib, remote) = setup("main");
         let old = put_remote(&remote, "main", &[("README.md", b"hi")]);
-        let url = format!("file://{}", remote.display());
+        let url = aa_git::file_url(&remote);
         let store = Store::clone_bare(&url, &dir.path().join("local.git"), None, None).unwrap();
         // 받은 뒤 다른 곳에서 원격에 올렸다
         let moved = put_remote(&remote, "main", &[("README.md", b"changed")]);

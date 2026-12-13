@@ -171,14 +171,7 @@ fn copy_large_folder() {
     let lib = Library::open_with(
         data.path(),
         None,
-        Box::new(move |a| {
-            format!(
-                "file://{}",
-                root.join(&a.owner)
-                    .join(format!("{}.git", a.name))
-                    .display()
-            )
-        }),
+        Box::new(move |a| aa_git::file_url(root.join(&a.owner).join(format!("{}.git", a.name)))),
     )
     .unwrap();
     let from = lib.subscribe("tester/big").unwrap().key;
@@ -396,7 +389,7 @@ fn publish_scale() {
         .commit_snapshot(MAIN, &[], &snap, &aa_app::local_signature(), "규모")
         .unwrap();
     let data = tempfile::tempdir().unwrap();
-    let url = format!("file://{}", remote_path.display());
+    let url = aa_git::file_url(&remote_path);
     let me = Some(Me {
         login: "me".into(),
         id: 7,
@@ -613,7 +606,7 @@ fn review_of_large_proposal_at_100k() {
     remote.force_ref("refs/pull/1/head", head).unwrap();
 
     let data = tempfile::tempdir().unwrap();
-    let url = format!("file://{}", remote_path.display());
+    let url = aa_git::file_url(&remote_path);
     let me = Some(Me {
         login: "me".into(),
         id: 7,
